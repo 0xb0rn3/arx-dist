@@ -30,7 +30,9 @@ install -o root -g root -m 0644 "$tmp/arx-community-db-sync.service" /usr/lib/sy
 install -o root -g root -m 0644 "$tmp/arx-community-db-sync.timer" /usr/lib/systemd/system/arx-community-db-sync.timer
 
 systemctl daemon-reload
-systemctl enable arx-community-db-sync.timer
+if ! systemctl enable arx-community-db-sync.timer; then
+  echo "[arx] warning: could not enable the community catalog timer in this environment" >&2
+fi
 
 # Refresh immediately. A network failure leaves the old catalog untouched; the
 # enabled timer retries on boot and daily, so installation itself is not rolled back.
