@@ -14,9 +14,7 @@ trap 'rm -rf -- "$tmp"' EXIT
 
 fetch() {
   local path="$1" output="$2"
-  curl --fail --silent --show-error --location \
-    --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 60 \
-    "${RAW_BASE}/${path}" --output "$output"
+  curl --fail --silent --show-error --location --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 60 "${RAW_BASE}/${path}" --output "$output"
 }
 
 fetch community-db-sync.sh "$tmp/community-db-sync.sh"
