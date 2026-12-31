@@ -2,7 +2,7 @@
 # Install the signed-off Arx community catalog refresh helper on an existing host.
 set -Eeuo pipefail
 
-readonly ASSET_REVISION="552b9daf6705daadf6239bf6356432cb82d83ca0"
+readonly ASSET_REVISION="dd59af868cbe14dcbead62ee53337dec809d4177"
 readonly RAW_BASE="https://raw.githubusercontent.com/0xb0rn3/arx-dist/${ASSET_REVISION}"
 
 [[ "$EUID" -eq 0 ]] || { echo "Run with sudo: install-community-db-sync.sh" >&2; exit 1; }
