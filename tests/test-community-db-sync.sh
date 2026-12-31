@@ -23,7 +23,7 @@ expect_invalid() {
   printf 'PASS: rejected %s\n' "$name"
 }
 
-sed 's/commit=bb96e/commit=bb96e/' "$VALID" > "$TMP/short-pin.db"
+cp "$VALID" "$TMP/short-pin.db"
 sed -i 's/commit=bb96e5272486c261cf7878add451e34523774fff/commit=bb96e5272486c261cf7878add451e34523774fff0/' "$TMP/short-pin.db"
 expect_invalid "41-character source pin" "$TMP/short-pin.db"
 
