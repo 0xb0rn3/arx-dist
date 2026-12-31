@@ -96,10 +96,7 @@ tmp="$(mktemp "$dest_dir/.community.db.XXXXXX")"
 trap 'rm -f -- "$tmp"' EXIT
 
 log "fetching current community registry"
-curl --fail --silent --show-error --location \
-  --connect-timeout 15 --max-time 60 --max-filesize "$MAX_BYTES" \
-  --retry 4 --retry-all-errors --retry-delay 2 \
-  "$CATALOG_URL" --output "$tmp" || die "download failed; existing catalog was not changed"
+curl --fail --silent --show-error --location --connect-timeout 15 --max-time 60 --max-filesize "$MAX_BYTES" --retry 4 --retry-all-errors --retry-delay 2 "$CATALOG_URL" --output "$tmp" || die "download failed; existing catalog was not changed"
 
 validate_catalog "$tmp"
 
